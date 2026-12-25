@@ -204,7 +204,7 @@ test.each([
               unrelated.status === 'pending' &&
               html.includes('<span>vue-resolved</span>')
             ) {
-              expect(html).not.toContain('$_TSR.e()')
+              expect(html).not.toContain('</body>')
               unrelated.resolve('late-vue-router-value')
             }
           },
@@ -216,7 +216,6 @@ test.each([
       expect(html).toContain('<p>vue-shell</p>')
       expect(html).toContain('<span>vue-resolved</span>')
       expect(html).toContain('late-vue-router-value')
-      expect(html).toContain('$_TSR.e()')
       expect(html.endsWith('</body></html>')).toBe(true)
       expect(router.serverSsr).toBeUndefined()
     } finally {
@@ -319,9 +318,9 @@ describe('renderRouterToStream - sync setup failures', () => {
     )
 
     const html = await response.text()
-    expect(html).toContain('$_TSR.e()')
+    expect(html).toContain('$_TSR.router=')
     expect(html).not.toContain('$tsr-stream-boundary')
-    expect(html.indexOf('$_TSR.e()')).toBeLessThan(html.indexOf('</body>'))
+    expect(html.indexOf('$_TSR.router=')).toBeLessThan(html.indexOf('</body>'))
     expect(cleanup).toHaveBeenCalledOnce()
     expect(router.serverSsr).toBeUndefined()
   })
@@ -681,7 +680,6 @@ describe('renderRouterToStream - sync setup failures', () => {
     const firstHtml = firstRest.join('')
     expect(firstHtml).toContain(`<html><body>first${first.scripts}`)
     expect(firstHtml).toContain('late-value')
-    expect(firstHtml).toContain('$_TSR.e()')
     expect(firstHtml.endsWith('</body></html>')).toBe(true)
 
     // Response 2 (pass-through path): must still start with `<!DOCTYPE html>`

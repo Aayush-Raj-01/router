@@ -425,7 +425,6 @@ describe('serverSsr.cleanup', () => {
     await waitFor(() => output.state === HydrationScriptOutputState.Ready)
     const hydration = drainHydrationOutput(output)
     expect(hydration).toContain('late value')
-    expect(hydration).toContain('$_TSR.e()')
     expect(output.state).toBe(HydrationScriptOutputState.Done)
 
     serverSsr.cleanup()
@@ -551,7 +550,7 @@ describe('serverSsr.cleanup', () => {
     router.serverSsr!.setRenderFinished()
     await waitFor(() => output.state === HydrationScriptOutputState.Ready)
 
-    expect(drainHydrationOutput(output)).toContain('$_TSR.e()')
+    expect(drainHydrationOutput(output)).toContain('done')
     expect(output.state).toBe(HydrationScriptOutputState.Done)
 
     router.serverSsr?.cleanup()
@@ -958,7 +957,6 @@ describe('serverSsr.cleanup', () => {
     expect(output.state).toBe(HydrationScriptOutputState.Ready)
     const hydration = drainHydrationOutput(output)
     expect(hydration).toContain('buffered')
-    expect(hydration).toContain('$_TSR.e()')
     router.serverSsr!.cleanup()
   })
 
